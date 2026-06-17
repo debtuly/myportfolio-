@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debtuly Mitra — Portfolio</title>
+<meta name="description" content="Debtuly Mitra — BBA Honors student at The Heritage Academy. Driving growth, building impactful solutions.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:        #0e2a2e;
+    --ink-deep:   #081b1e;
+    --panel:      #143941;
+    --panel-line: rgba(143, 178, 178, 0.14);
+    --paper:      #f4eedd;
+    --paper-dim:  #cdd8d4;
+    --gold:       #d8a23b;
+    --gold-dim:   #9c7a3a;
+    --sage:       #79b497;
+    --muted:      #8aa6a4;
+
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:  "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+    --maxw: 1100px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 35px,
+        var(--panel-line) 35px,
+        var(--panel-line) 36px
+      );
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  ::selection{ background: var(--gold); color: var(--ink-deep); }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Topbar ---------- */
+  header.topbar{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(14,42,46,0.92), rgba(14,42,46,0.78));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .topbar-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+  .mark{
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    padding: 4px 9px;
+  }
+  nav.primary-nav{
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  nav.primary-nav a{ transition: color .2s ease; position: relative; }
+  nav.primary-nav a:hover{ color: var(--gold); }
+  .topbar-socials{
+    display: flex;
+    gap: 14px;
+  }
+  .icon-btn{
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--panel-line);
+    border-radius: 50%;
+    color: var(--paper-dim);
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .icon-btn:hover{ border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .icon-btn svg{ width: 16px; height: 16px; }
+
+  @media (max-width: 720px){
+    nav.primary-nav{ display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 84px 0 56px;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  h1.name{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    margin: 0 0 18px;
+    color: var(--paper);
+  }
+  .role-line{
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+    margin-bottom: 26px;
+  }
+  .role-line .sep{ color: var(--muted); margin: 0 8px; }
+
+  .tagline{
+    font-size: 1.15rem;
+    color: var(--paper-dim);
+    max-width: 480px;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 18px;
+  }
+
+
+  @media (max-width: 760px){
+    .tagline{ border-left: none; padding-left: 0; border-top: 2px solid var(--gold-dim); padding-top: 14px; }
+  }
+
+  /* ---------- Growth line divider ---------- */
+  .growth-divider{
+    padding: 10px 0 30px;
+  }
+  .growth-divider svg{ width: 100%; height: auto; display: block; overflow: visible; }
+  .growth-path{
+    fill: none;
+    stroke: var(--sage);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 1.8s ease-out forwards;
+    animation-delay: .3s;
+  }
+  .growth-dot{
+    fill: var(--gold);
+    opacity: 0;
+    animation: dotfade .5s ease-out forwards;
+  }
+  .growth-label{
+    font-family: var(--mono);
+    font-size: 11px;
+    fill: var(--muted);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: dotfade .6s ease-out forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  @keyframes dotfade{ to{ opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce){
+    .growth-path{ animation: none; stroke-dashoffset: 0; }
+    .growth-dot, .growth-label{ animation: none; opacity: 1; }
+  }
+
+  /* ---------- Sections ---------- */
+  section.entry{
+    padding: 54px 0;
+    border-top: 1px solid var(--panel-line);
+  }
+  .entry-head{
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .entry-no{
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  h2.entry-title{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    margin: 0;
+  }
+
+  .about-body{
+    max-width: 620px;
+    font-size: 1.05rem;
+    color: var(--paper-dim);
+  }
+  .about-body strong{ color: var(--paper); font-weight: 600; }
+
+  /* Education */
+  .edu-card{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    padding: 28px;
+  }
+  .seal{
+    width: 78px; height: 78px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .seal::before{
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dotted var(--gold-dim);
+    border-radius: 50%;
+  }
+  .edu-college{
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    color: var(--paper);
+  }
+  .edu-course{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--sage);
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 540px){
+    .edu-card{ grid-template-columns: 1fr; text-align: left; }
+    .seal{ margin-bottom: 4px; }
+  }
+
+  /* Connect */
+  .ledger-rows{
+    border-top: 1px solid var(--panel-line);
+  }
+  .ledger-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--panel-line);
+    transition: background .2s ease, padding-left .2s ease;
+  }
+  .ledger-row:hover{
+    background: var(--panel);
+    padding-left: 12px;
+  }
+  .ledger-left{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .ledger-icon{
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .ledger-icon svg{ width: 19px; height: 19px; }
+  .ledger-platform{
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--paper);
+  }
+  .ledger-handle{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .ledger-arrow{
+    font-family: var(--mono);
+    color: var(--gold);
+    font-size: 1.1rem;
+    transition: transform .2s ease;
+  }
+  .ledger-row:hover .ledger-arrow{ transform: translateX(4px); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding: 36px 0 48px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  footer .rule{
+    width: 36px; height: 1px;
+    background: var(--gold-dim);
+    margin: 0 auto 16px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="mark">DM</span>
+    <nav class="primary-nav">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <div class="topbar-socials">
+      <a class="icon-btn" href="https://www.instagram.com/ayo.debtulyyy/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Ledger No. 001 — Portfolio Entry</p>
+        <h1 class="name">Debtuly&nbsp;Mitra</h1>
+        <p class="role-line">BBA Honors<span class="sep">/</span>The Heritage Academy</p>
+        <p class="tagline">Dedicated to driving growth and creating impactful solutions <strong style="color:var(--gold)">|</strong> Lifelong learner.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="growth-divider wrap" aria-hidden="true">
+    <svg viewBox="0 0 1100 140" preserveAspectRatio="none">
+      <path class="growth-path" d="M10,115 C 140,108 200,95 280,90 C 360,85 400,55 470,52 C 560,48 600,30 690,26 C 780,22 820,14 1080,10" />
+      <g style="animation-delay:1.1s">
+        <circle class="growth-dot" style="animation-delay:1.1s" cx="280" cy="90" r="4.5"/>
+        <text class="growth-label" style="animation-delay:1.2s" x="280" y="76" text-anchor="middle">ABOUT</text>
+      </g>
+      <g>
+        <circle class="growth-dot" style="animation-delay:1.4s" cx="690" cy="26" r="4.5"/>
+        <text class="growth-label" style="animation-delay:1.5s" x="690" y="13" text-anchor="middle">EDUCATION</text>
+      </g>
+      <g>
+        <circle class="growth-dot" style="animation-delay:1.7s" cx="1075" cy="10" r="5"/>
+        <text class="growth-label" style="animation-delay:1.8s" x="1040" y="32" text-anchor="middle">CONNECT</text>
+      </g>
+    </svg>
+  </div>
+
+  <section id="about" class="entry wrap">
+    <div class="entry-head">
+      <span class="entry-no">No. 01</span>
+      <h2 class="entry-title">About</h2>
+    </div>
+    <p class="about-body">
+      Debtuly is currently pursuing a <strong>BBA Honors</strong> degree at
+      <strong>The Heritage Academy</strong>. The focus stays simple: drive growth,
+      build solutions that actually move things forward, and keep learning along
+      the way — one entry at a time.
+    </p>
+  </section>
+
+  <section id="education" class="entry wrap">
+    <div class="entry-head">
+      <span class="entry-no">No. 02</span>
+      <h2 class="entry-title">Education</h2>
+    </div>
+    <div class="edu-card">
+      <div class="seal">DM</div>
+      <div>
+        <p class="edu-college">The Heritage Academy</p>
+        <p class="edu-course">Bachelor of Business Administration — Honors</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="entry wrap">
+    <div class="entry-head">
+      <span class="entry-no">No. 03</span>
+      <h2 class="entry-title">Connect</h2>
+    </div>
+    <div class="ledger-rows">
+      <a class="ledger-row" href="https://www.instagram.com/ayo.debtulyyy/" target="_blank" rel="noopener">
+        <div class="ledger-left">
+          <span class="ledger-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </span>
+          <div>
+            <p class="ledger-platform">Instagram</p>
+            <p class="ledger-handle">@ayo.debtulyyy</p>
+          </div>
+        </div>
+        <span class="ledger-arrow">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rule"></div>
+  © 2026 Debtuly Mitra — Built with intent.
+</footer>
+
+</body>
+</html>
